@@ -16,12 +16,12 @@ Repositori dokumentasi dan praktik administrasi pengguna, grup, *ownership*, *pe
 
 | Kode | Materi | Folder Praktik |
 | :--- | :--- | :--- |
-| **C1** | Membuat user dan grup | [01-Membuat-user-dan-grup](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/main/Practiced./01-Membuat-user-dan-grup) |
-| **C2** | Menambahkan pengguna ke grup | [02-Menambahkan-pengguna-ke-grup](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/main/Practiced./02-Menambahkan-pengguna-ke-grup) |
-| **C3** | Permission Read, Write, Execute | [03-Permission-Read-Write-Execute](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/main/Practiced./03-Permission-Read-Write-Execute) |
-| **C4** | Mengubah ownership dan permission file/direktori | [04-Mengubah-Ownership-dan-Permission-file](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/main/Practiced./04-Mengubah-Ownership-dan-Permission-file) |
-| **C5** | Uji akses dengan pengguna berbeda | [05-Uji-Akses-Pengguna-Berbeda](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/main/Practiced./05-Uji-Akses-Pengguna-Berbeda) |
-| **C6** | Alasan pemilihan konfigurasi hak akses | [06- alasan pemilihan konfigurasi hak akses](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/main/Practiced./06-%20alasan%20pemilihan%20konfigurasi%20hak%20akses) |
+| **C1** | Membuat user dan grup | [01-Membuat-user-dan-grup](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/b151e1bf25821c626ae09fedcb2530fcc14be0aa/Practiced./01-Membuat-user-dan-grup.) |
+| **C2** | Menambahkan pengguna ke grup | [02-Menambahkan-pengguna-ke-grup](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/b151e1bf25821c626ae09fedcb2530fcc14be0aa/Practiced./02-Menambahkan-pengguna-ke-grup.) |
+| **C3** | Permission Read, Write, Execute | [03-Permission-Read-Write-Execute](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/b151e1bf25821c626ae09fedcb2530fcc14be0aa/Practiced./03-Permission-Read-Write-Execute.) |
+| **C4** | Mengubah ownership dan permission file/direktori | [04-Mengubah-Ownership-dan-Permission-file](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/b151e1bf25821c626ae09fedcb2530fcc14be0aa/Practiced./04-Mengubah-Ownership-dan-Permission-file.) |
+| **C5** | Uji akses dengan pengguna berbeda | [05-Uji-Akses-Pengguna-Berbeda](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/b151e1bf25821c626ae09fedcb2530fcc14be0aa/Practiced./05-Uji-Akses-Pengguna-Berbeda.) |
+| **C6** | Alasan pemilihan konfigurasi hak akses | [06- alasan pemilihan konfigurasi hak akses](https://github.com/Shanikatwin/linux-kelola-user-dan-akses/tree/b151e1bf25821c626ae09fedcb2530fcc14be0aa/Practiced./06-%20alasan%20pemilihan%20konfigurasi%20hak%20akses.) |
 
 ## Struktur Proyek
 
@@ -33,22 +33,22 @@ linux-kelola-user-dan-akses/
 ├── scripts/
 │   └── setup-lab-akses.sh
 └── Practiced./
-    ├── 01-Membuat-user-dan-grup/
+    ├── 01-Membuat-user-dan-grup./
     │   ├── README.md
     │   └── image./
-    ├── 02-Menambahkan-pengguna-ke-grup/
+    ├── 02-Menambahkan-pengguna-ke-grup./
     │   ├── README.md
     │   └── image./
-    ├── 03-Permission-Read-Write-Execute/
+    ├── 03-Permission-Read-Write-Execute./
     │   ├── README.md
     │   └── image./
-    ├── 04-Mengubah-Ownership-dan-Permission-file/
+    ├── 04-Mengubah-Ownership-dan-Permission-file./
     │   ├── README.md
     │   └── image./
-    ├── 05-Uji-Akses-Pengguna-Berbeda/
+    ├── 05-Uji-Akses-Pengguna-Berbeda./
     │   ├── README.md
     │   └── image./
-    └── 06- alasan pemilihan konfigurasi hak akses/
+    └── 06- alasan pemilihan konfigurasi hak akses./
         ├── README.md
         └── image./
 ```
