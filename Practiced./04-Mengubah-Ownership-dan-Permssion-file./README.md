@@ -19,6 +19,8 @@ Sebelum perubahan, direktori utama berstatus `drwxrwxr-x` (`root:root`) dan subd
    drwxr-xr-x 3 root root 4096 Dec 28 00:25 logs
    drwxr-xr-x 3 root root 4096 Dec 28 02:25 src
    ```
+   - `ls -ld ~/lab-navigasi/projek-web`: menampilkan metadata direktori proyek itu sendiri (bukan isinya) untuk memastikan status awal `drwxrwxr-x` dan pemilik `root:root`.
+   - `ls -la ~/lab-navigasi/projek-web`: menampilkan seluruh entri termasuk `.` (direktori aktif), `..` (induk), dan subdirektori `assets`, `logs`, serta `src` beserta izin awalnya.
    ![Kondisi awal sebelum diubah](./image./1.%20cek%20kondisi%20sebelum%20di%20ubah.png)
 
 2. **Ubah ownership dan permission**
@@ -27,6 +29,9 @@ Sebelum perubahan, direktori utama berstatus `drwxrwxr-x` (`root:root`) dan subd
    root@zahratjkt2:~# chmod -R u=rwX,g=rwX,o=rX ~/lab-navigasi/projek-web
    root@zahratjkt2:~# chmod 2775 ~/lab-navigasi/projek-web
    ```
+   - `chown -R root:tim-web ~/lab-navigasi/projek-web`: mengubah pemilik user menjadi `root` dan grup menjadi `tim-web` secara rekursif (`-R`) untuk seluruh pohon direktori proyek.
+   - `chmod -R u=rwX,g=rwX,o=rX ~/lab-navigasi/projek-web`: menyelaraskan hak akses simbolik secara rekursif (`rw` untuk user/group, `r` untuk others, dan `X` kapital agar bit eksekusi hanya diterapkan pada direktori atau berkas yang memang sudah executable).
+   - `chmod 2775 ~/lab-navigasi/projek-web`: mengaktifkan `setgid` (`2`) pada direktori utama dengan izin `775` (`rwxrwxr-x` -> `rwxrwsr-x`) agar berkas/folder baru mewarisi grup `tim-web`.
    ![Perintah ubah ownership dan permission](./image./2.%20ubah%20ownership.png)
 
 3. **Verifikasi hasil**
@@ -42,6 +47,8 @@ Sebelum perubahan, direktori utama berstatus `drwxrwxr-x` (`root:root`) dan subd
    drwxrwxr-x 3 root tim-web 4096 Dec 28 00:25 logs
    drwxrwxr-x 3 root tim-web 4096 Dec 28 02:25 src
    ```
+   - `ls -ld ~/lab-navigasi/projek-web`: mengonfirmasi direktori utama kini berpemilik `root:tim-web` dengan mode `drwxrwsr-x` (flag `s` menandakan `setgid` aktif).
+   - `ls -la ~/lab-navigasi/projek-web`: memastikan subdirektori `assets`, `logs`, dan `src` ikut berpindah ke grup `tim-web` dan memiliki izin tulis grup (`drwxrwxr-x`).
    ![Verifikasi hasil ownership dan permission](./image./3.%20verifikasi%20hasil.png)
 
 ## Satu keputusan teknis
