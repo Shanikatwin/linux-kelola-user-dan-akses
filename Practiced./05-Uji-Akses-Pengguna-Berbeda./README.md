@@ -44,5 +44,14 @@ Direktori induk `/root` ternyata tertutup (`drwx------`), sehingga pengujian kol
    ```
    ![Pembersihan berkas uji](./image./5.%20remove.png)
 
+### Penjelasan per perintah
+* `ls -ld /root`: memeriksa izin dan pemilik direktori `/root` (`drwx------`), membuktikan pengguna non-root tidak bisa melintasi jalur di bawahnya.
+* `mkdir -p /srv/lab-projek-web/src`: membuat direktori kolaborasi beserta subdirektori `src` di jalur terpisah dari `/root`.
+* `chown -R root:tim-web /srv/lab-projek-web`: menetapkan pemilik `root` dan grup `tim-web` secara rekursif ke seluruh pohon direktori uji.
+* `chmod 2775 /srv/lab-projek-web /srv/lab-projek-web/src`: mengatur izin `775` (`rwxrwxr-x`) sekaligus mengaktifkan bit `setgid` (`2`) agar berkas/folder baru mewarisi grup `tim-web`.
+* `su -s /bin/bash dev-shan -c 'id; touch /srv/lab-projek-web/src/uji-dev-shan.txt; ls -la /srv/lab-projek-web/src'`: menjalankan perintah sebagai `dev-shan` untuk memastikan keanggotaan `tim-web`, keberhasilan pembuatan berkas, dan pewarisan grup `tim-web`.
+* `su -s /bin/bash nobody -c 'id; ls /srv/lab-projek-web/src; touch /srv/lab-projek-web/src/uji-nobody.txt'`: menguji batas akses pengguna di luar grup (`nobody`)—membaca isi direktori berhasil, tetapi membuat berkas ditolak (`Permission denied`).
+* `rm -f /srv/lab-projek-web/src/uji-dev-shan.txt`: menghapus berkas uji setelah verifikasi agar direktori kembali bersih.
+
 ## Satu keputusan teknis
 Saya memilih menguji batas akses grup di `/srv/lab-projek-web/src` (dengan `setgid` `2775` dan grup `tim-web`) alih-alih melonggarkan izin `/root`, karena isolasi direktori `root` harus tetap terjaga sambil tetap dapat membuktikan perbedaan hasil nyata antara `dev-shan` (berhasil + grup `tim-web`) dan `nobody` (`Permission denied` saat menulis).
