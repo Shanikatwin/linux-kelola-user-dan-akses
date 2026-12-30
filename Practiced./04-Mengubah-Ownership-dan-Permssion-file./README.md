@@ -8,10 +8,10 @@ Sebelum perubahan, direktori utama berstatus `drwxrwxr-x` (`root:root`) dan subd
 ## Cara kerjanya
 1. **Cek kondisi sebelum diubah**
    ```text
-   root@host:~# ls -ld ~/lab-navigasi/projek-web
+   root@zahratjkt2:~# ls -ld ~/lab-navigasi/projek-web
    drwxrwxr-x 5 root root 4096 Dec 27 22:22 /root/lab-navigasi/projek-web
 
-   root@host:~# ls -la ~/lab-navigasi/projek-web
+   root@zahratjkt2:~# ls -la ~/lab-navigasi/projek-web
    total 20
    drwxrwxr-x 5 root root 4096 Dec 27 22:22 .
    drwxr-xr-x 3 root root 4096 Dec 27 22:41 ..
@@ -23,18 +23,18 @@ Sebelum perubahan, direktori utama berstatus `drwxrwxr-x` (`root:root`) dan subd
 
 2. **Ubah ownership dan permission**
    ```text
-   root@host:~# chown -R root:tim-web ~/lab-navigasi/projek-web
-   root@host:~# chmod -R u=rwX,g=rwX,o=rX ~/lab-navigasi/projek-web
-   root@host:~# chmod 2775 ~/lab-navigasi/projek-web
+   root@zahratjkt2:~# chown -R root:tim-web ~/lab-navigasi/projek-web
+   root@zahratjkt2:~# chmod -R u=rwX,g=rwX,o=rX ~/lab-navigasi/projek-web
+   root@zahratjkt2:~# chmod 2775 ~/lab-navigasi/projek-web
    ```
    ![Perintah ubah ownership dan permission](./image./2.%20ubah%20ownership.png)
 
 3. **Verifikasi hasil**
    ```text
-   root@host:~# ls -ld ~/lab-navigasi/projek-web
+   root@zahratjkt2:~# ls -ld ~/lab-navigasi/projek-web
    drwxrwsr-x 5 root tim-web 4096 Dec 27 22:22 /root/lab-navigasi/projek-web
 
-   root@host:~# ls -la ~/lab-navigasi/projek-web
+   root@zahratjkt2:~# ls -la ~/lab-navigasi/projek-web
    total 20
    drwxrwsr-x 5 root tim-web 4096 Dec 27 22:22 .
    drwxr-xr-x 3 root root    4096 Dec 27 22:41 ..
