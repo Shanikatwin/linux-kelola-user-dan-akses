@@ -8,22 +8,22 @@ Direktori induk `/root` ternyata tertutup (`drwx------`), sehingga pengujian kol
 ## Cara kerjanya
 1. **Cek izin direktori induk `/root`**
    ```text
-   root@host:~# ls -ld /root
+   root@zahratjkt2:~# ls -ld /root
    drwx------ 7 root root 4096 Dec 29 21:25 /root
    ```
    ![Cek izin direktori induk /root](./image./1.%20cek%20izin%20direktori.png)
 
 2. **Setup direktori uji kolaborasi di `/srv/lab-projek-web/src`**
    ```text
-   root@host:~# mkdir -p /srv/lab-projek-web/src
-   root@host:~# chown -R root:tim-web /srv/lab-projek-web
-   root@host:~# chmod 2775 /srv/lab-projek-web /srv/lab-projek-web/src
+   root@zahratjkt2:~# mkdir -p /srv/lab-projek-web/src
+   root@zahratjkt2:~# chown -R root:tim-web /srv/lab-projek-web
+   root@zahratjkt2:~# chmod 2775 /srv/lab-projek-web /srv/lab-projek-web/src
    ```
    ![Setup ownership dan permission direktori uji](./image./2.%20uji%20akses.png)
 
 3. **Uji sebagai `dev-shan` (berhasil menulis & mewarisi grup `tim-web`)**
    ```text
-   root@host:~# su -s /bin/bash dev-shan -c 'id; touch /srv/lab-projek-web/src/uji-dev-shan.txt; ls -la /srv/lab-projek-web/src'
+   root@zahratjkt2:~# su -s /bin/bash dev-shan -c 'id; touch /srv/lab-projek-web/src/uji-dev-shan.txt; ls -la /srv/lab-projek-web/src'
    uid=1002(dev-shan) gid=1002(dev-shan) groups=1002(dev-shan),100(users),1001(tim-web)
    -rw-r--r-- 1 dev-shan tim-web 0 Dec 30 00:16 uji-dev-shan.txt
    ```
@@ -31,7 +31,7 @@ Direktori induk `/root` ternyata tertutup (`drwx------`), sehingga pengujian kol
 
 4. **Uji sebagai `nobody` (baca bisa, tulis ditolak)**
    ```text
-   root@host:~# su -s /bin/bash nobody -c 'id; ls /srv/lab-projek-web/src; touch /srv/lab-projek-web/src/uji-nobody.txt'
+   root@zahratjkt2:~# su -s /bin/bash nobody -c 'id; ls /srv/lab-projek-web/src; touch /srv/lab-projek-web/src/uji-nobody.txt'
    uid=65534(nobody) gid=65534(nogroup) groups=65534(nogroup)
    uji-dev-shan.txt
    touch: cannot touch '/srv/lab-projek-web/src/uji-nobody.txt': Permission denied
@@ -40,7 +40,7 @@ Direktori induk `/root` ternyata tertutup (`drwx------`), sehingga pengujian kol
 
 5. **Pembersihan berkas uji**
    ```text
-   root@host:~# rm -f /srv/lab-projek-web/src/uji-dev-shan.txt
+   root@zahratjkt2:~# rm -f /srv/lab-projek-web/src/uji-dev-shan.txt
    ```
    ![Pembersihan berkas uji](./image./5.%20remove.png)
 
